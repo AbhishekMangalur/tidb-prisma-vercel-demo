@@ -68,7 +68,7 @@ node -e "console.log('Running Node.js ' + process.version)"
 ### Clone the repository
 
 ```bash
-git clone https://github.com/pingcap/tidb-prisma-vercel-demo.git;
+git clone https://github.com/AbhishekMangalur/tidb-prisma-vercel-demo;
 cd tidb-prisma-vercel-demo;
 ```
 
