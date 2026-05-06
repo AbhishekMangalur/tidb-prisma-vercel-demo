@@ -33,7 +33,13 @@ export default async function handler(
       });
     }
 
-    const isMatch = await bcrypt.compare(password, user.password);
+    if (!user.password) {
+  return res.status(400).json({
+    message: "Invalid user credentials"
+  });
+}
+
+const isMatch = await bcrypt.compare(password, user.password);
 
     if (!isMatch) {
       return res.status(400).json({

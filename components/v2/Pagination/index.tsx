@@ -9,20 +9,26 @@ export interface PaginationProps {
 export default function Pagination(props: PaginationProps) {
   const { currentPage, pages, onClick } = props;
 
+  // ✅ Validate pages (prevents crash)
+  const totalPages =
+    Number.isFinite(pages) && pages > 0 ? Math.floor(pages) : 0;
+
   return (
     <div className='join'>
-      {new Array(pages).fill(0).map((_, idx) => {
+      {Array.from({ length: totalPages }).map((_, idx) => {
+        const pageNumber = idx + 1;
+
         return (
           <button
-            key={idx}
+            key={pageNumber}
             className={`join-item btn btn-sm ${
-              idx + 1 === currentPage ? 'btn-primary' : ''
+              pageNumber === currentPage ? 'btn-primary' : ''
             }`}
             onClick={() => {
-              onClick && onClick(idx + 1);
+              if (onClick) onClick(pageNumber);
             }}
           >
-            {idx + 1}
+            {pageNumber}
           </button>
         );
       })}

@@ -1,0 +1,11 @@
+version: "3.8"
+
+services:
+  app:
+    build: .
+    container_name: bookstore-app
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_URL=mysql://3udf6YZxd28K66C.root:9Vu94VPWGDNSrYMB@gateway01.ap-southeast-1.prod.aws.tidbcloud.com:4000/bookshop?sslaccept=strict
+    restart: always
